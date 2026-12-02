@@ -1,0 +1,12 @@
+Benchmark figure title update
+
+1. Benchmark_ROC_Curves.png
+   Title: Rank-based ROC
+
+2. Benchmark_True_Target_Rank_Comparison.png
+   Left panel title: Known-target rank
+   Right panel title: Known-target rank percentile
+   Figure-level main title removed.
+
+3. Benchmark_True_Target_RankPercentile_Heatmap.png
+   Title: Drug–target rank percentile

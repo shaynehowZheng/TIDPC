@@ -1,0 +1,39 @@
+TIDPC benchmark native-Parquet KG restoration
+============================================
+
+KG inputs
+---------
+--kg_edges_path datasets/edges.parquet
+--kg_nodes_path datasets/nodes.parquet
+
+Native schema
+-------------
+nodes.parquet: id, label, properties
+edges.parquet: from, to, label, relation, undirected, properties
+
+Mappings
+--------
+GEN display name: nodes.properties.symbol
+DIS display name: nodes.properties.name
+Disease aliases: disease node ID, name, code, UMLS CUI and synonym arrays
+Disease-gene prior: edges.properties.evidence_score only
+PPI weight: positive native PPI property when present; otherwise --ppi_default_weight
+
+Important behavior
+------------------
+1. kg.csv and --kg_path are removed from the benchmark code.
+2. Disease_Association_Score is the direct positive evidence_score from the
+   native Parquet DIS-GEN edge. It is not PageRank and is not log-transformed.
+3. Duplicate ontology nodes/edges matching the same disease alias and gene use
+   the maximum positive evidence_score.
+4. Missing/non-positive disease evidence is 0 and is excluded from the prior;
+   no 0.01 fallback is used.
+5. Disease nodes are not inserted into the ranking graph. Personalized PageRank
+   runs only on the protein PPI graph.
+6. Subnetwork_Nodes.csv includes Disease_Association_Source and
+   Disease_Indication audit columns.
+
+Expected leukemia audit values from the supplied example
+--------------------------------------------------------
+LDHA  = 0.1265325670375974
+PGAM1 = 0.7206964718623433

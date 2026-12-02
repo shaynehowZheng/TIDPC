@@ -1,0 +1,38 @@
+Disease-prior personalized PageRank update
+==========================================
+
+DWPR graph definition
+---------------------
+1. The disease node is excluded from the compound subnetwork.
+2. The ranking graph contains candidate/bridge proteins and protein_protein edges only.
+3. For each protein i, the direct disease_protein KG score s_i is collected.
+   When duplicate disease-protein rows exist, the maximum positive score is used.
+4. The personalization vector is p_i = s_i / sum_j(s_j).
+5. Personalized PageRank is run on the protein-only weighted PPI graph:
+     nx.pagerank(
+         protein_ppi_graph,
+         alpha=0.85,
+         weight="score",
+         personalization=p,
+         dangling=p,
+         max_iter=1000,
+         tol=1e-12,
+     )
+6. If no protein has a positive direct disease score, DWPR is set to zero rather
+   than falling back to a uniform vector, because a uniform fallback would remove
+   disease specificity.
+7. The exported DiseaseWeighted_PageRank remains log1p(raw_PageRank * 1000) for
+   backward compatibility. This monotonic transformation does not change ranks.
+
+Protein-only topology outputs
+-----------------------------
+- HitPPI_PageRank: ordinary PageRank on the same protein-only PPI graph.
+- Degree_Normalized: PPI degree divided by the maximum PPI degree.
+- Subnetwork_Nodes.csv: contains proteins only; Is_Disease is always FALSE.
+- Subnetwork_Edges.csv: contains protein_protein edges only.
+
+New audit columns in Subnetwork_Nodes.csv
+-----------------------------------------
+- Disease_Association_Score: raw direct disease-protein score.
+- Disease_Personalization: normalized restart probability.
+- Disease_PPR_Status: personalized_pagerank, no_positive_disease_prior, or pagerank_failed.

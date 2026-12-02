@@ -1,0 +1,1 @@
+{% for error in form.non_field_errors %}<div class="notice error" role="alert">{{ error }}</div>{% endfor %}{% for field in form %}{% if field.is_hidden %}{{ field }}{% else %}{% include 'discovery/field.html' %}{% endif %}{% endfor %}

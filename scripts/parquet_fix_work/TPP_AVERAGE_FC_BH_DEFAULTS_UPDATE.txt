@@ -1,0 +1,25 @@
+Benchmark update: default parameters + new public fitted-curve TPP format
+
+1. Default parameters synchronized in:
+   - scripts/run_unsupervised_discovery.py::build_parser
+   - scripts/run_benchmark_compute_only.py::build_parser
+
+2. New fitted-curve TPP input format:
+   Symbol
+   Replicate1(fbp/control)
+   Replicate2(fbp/control)
+   Replicate3(fbp/control)
+   Average
+   P-value
+
+3. Processing rules:
+   - Average is used directly as FC/effect; it is not log2 transformed.
+   - For downstream compatibility, this numeric FC is also stored in log2_FC.
+   - adjusted p-values are recomputed by Benjamini-Hochberg correction over
+     rows with a valid Symbol, valid Average/effect and valid P-value.
+   - log10_p = -log10(P-value)
+   - log10_adjp = -log10(BH adjusted p-value)
+   - engagement uses |FC| > engagement cutoff and BH-FDR < FDR cutoff.
+
+4. Backward compatibility:
+   Legacy delta_tm/pVal/pAdj fitted-curve TPP files remain supported.

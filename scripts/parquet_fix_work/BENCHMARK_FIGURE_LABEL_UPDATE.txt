@@ -1,0 +1,15 @@
+Benchmark figure label update
+=============================
+
+1. Benchmark_True_Target_Rank_Comparison.png
+   - Compact x-axis method labels: Effect, p-value, Hit-PPI, DWPR, TIDPC.
+   - X tick font size is PUB_TITLE_SIZE, matching the subplot title size.
+
+2. Benchmark_True_Target_RankPercentile_Heatmap.png
+   - Y-axis labels contain only compound and target: "Compound — Target".
+   - Full Benchmark_ID remains unchanged in the exported heatmap matrix CSV.
+   - Method-column width is doubled relative to the previous figure-size rule.
+   - Compact x-axis labels are used.
+   - X tick font size is doubled from 12 pt to 24 pt.
+
+Existing TIDPC_Rank_Change_From_P support is retained.

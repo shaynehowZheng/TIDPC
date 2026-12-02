@@ -1,0 +1,35 @@
+.RData
+.Ruserdata
+.DS_Store
+*/.DS_Store
+
+# ignore Python cache
+__pycache__
+.ipynb_checkpoints
+
+
+# ignore data files
+/datasets
+/fig
+/scripts/results
+/case_study
+/uploads
+/uploads
+/logs
+/data
+/results
+/results
+/results
+/datasets_origin
+/artifacts
+/tests
+/.venv-tidpc
+
+/runtime/
+/configs/paper/*.local.json
+/archive
+
+/.env
+
+/backups/
+/paper

@@ -1,0 +1,26 @@
+TIDPC rank-change update
+========================
+
+New output column:
+  TIDPC_Rank_Change_From_P
+
+Definition:
+  TIDPC_Rank_Change_From_P = P_Rank - TIDPC_Rank
+
+Interpretation:
+  positive value  -> TIDPC improves the protein rank relative to p-value alone
+  zero            -> rank is unchanged
+  negative value  -> TIDPC lowers the protein rank relative to p-value alone
+
+Example:
+  P_Rank = 20, TIDPC_Rank = 5 => TIDPC_Rank_Change_From_P = +15
+
+The column is added to:
+  - each <compound>_Candidates_Rank.csv
+  - All_Candidates_Rank_*.csv when aggregate export is enabled
+  - known-target benchmark records/tables
+  - benchmark consensus fallback outputs
+
+Updated files:
+  scripts/run_unsupervised_discovery.py
+  src/unsupervised_viz.py

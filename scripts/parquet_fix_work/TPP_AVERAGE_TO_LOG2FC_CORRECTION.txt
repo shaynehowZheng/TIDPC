@@ -1,0 +1,14 @@
+Public fitted-curve TPP correction
+==================================
+
+For the Average/P-value input format:
+
+- FC = Average (raw fold-change ratio)
+- Average_FC = Average
+- log2_FC = log2(Average)
+- TM_shift_abs = abs(log2_FC) for this ratio-based format
+- adjusted p-value = Benjamini-Hochberg correction of valid P-value entries
+
+Average must be > 0 for log2_FC to be defined. Non-positive Average values retain
+raw FC audit fields but receive NaN log2_FC and cannot pass log2-FC-based filters.
+Legacy delta-Tm input behavior is unchanged.

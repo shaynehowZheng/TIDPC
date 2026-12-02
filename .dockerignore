@@ -1,0 +1,13 @@
+**
+!pyproject.toml
+!README_TIDPC.md
+!src/
+!src/tidpc/
+!src/tidpc/**
+!platform/
+!platform/**
+!deploy/
+!deploy/**
+**/__pycache__/
+**/*.pyc
+platform/**/db.sqlite3

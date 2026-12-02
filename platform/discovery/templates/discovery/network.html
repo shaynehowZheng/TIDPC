@@ -1,0 +1,24 @@
+<section class="card" id="network-panel" data-network-url="{% url 'job_network' job.pk %}">
+<div class="section-head"><h2>Evidence network</h2><button type="button" id="network-load" hidden>Retry network</button></div>
+<p class="help">Explore the network used for this result. Drag nodes to rearrange, drag the background to pan, and use the mouse wheel or zoom buttons. Select a node to inspect its evidence. With a node focused, use arrow keys to move it; with the canvas focused, use arrow keys to pan. Layout distances have no quantitative meaning.</p>
+<p id="network-message" class="notice" role="status">Loading network automatically. No analysis is rerun.</p>
+<div id="network-controls" hidden>
+<div class="network-toolbar">
+<label>Candidate proteins<select id="network-limit"><option value="25">Top 25</option><option value="50" selected>Top 50</option><option value="100">Top 100</option><option value="0">All candidates</option></select></label>
+<label>Connections<select id="network-relations"><option value="all">All connections</option><option value="disease_protein">Disease associations only</option><option value="protein_protein">Protein interactions only</option></select></label>
+<label>Labels<select id="network-labels"><option value="all">All visible nodes</option><option value="top" selected>Disease and top 10</option><option value="none">Hide labels</option></select></label>
+<label>Inspect node<select id="network-node"><option value="">Select a node</option></select></label>
+</div>
+<div class="network-actions">
+<button type="button" class="secondary" id="network-in" aria-label="Zoom in">Zoom +</button>
+<button type="button" class="secondary" id="network-out" aria-label="Zoom out">Zoom −</button>
+<button type="button" class="secondary" id="network-fit">Fit network</button>
+<button type="button" class="secondary" id="network-reset">Reset layout</button>
+<button type="button" class="secondary" id="network-svg">Download SVG</button>
+<button type="button" class="secondary" id="network-png">Download PNG</button>
+</div>
+<div class="network-legend"><span>◆ Disease</span><span class="network-positive">● Stabilized protein</span><span class="network-negative">● Destabilized protein</span><span>— Protein interaction</span><span>┄ Disease association</span></div>
+<div class="network-stage"><svg id="network-svg-view" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 640" role="group" aria-label="Interactive evidence network" tabindex="0"><title>Evidence network</title></svg></div>
+<p id="network-details" class="notice" role="status">Select a node to view rank, score and direct connections.</p>
+<p class="help">Protein self connections are excluded from this view and the exported relationship table. Node size reflects TIDPC rank; edge widths are uniform. For readability, dense views show at most 3,000 edges, prioritizing disease associations and then stronger interactions. The counts above report any omitted edges. Downloads include the displayed nodes and edges, current node positions and labels, fitted to the image. Full data remain available as Network nodes and Network edges below.</p>
+</div></section>

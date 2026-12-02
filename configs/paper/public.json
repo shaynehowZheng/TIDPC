@@ -1,0 +1,21 @@
+{
+  "kg_nodes": "datasets/nodes.parquet",
+  "kg_edges": "datasets/edges.parquet",
+  "public_files": [
+    "data/processed/elife-95595-fig1-data2-v1.xlsx",
+    "data/processed/elife-95595-fig1-data3-v1.xlsx",
+    "data/processed/elife-95595-fig1-data4-v1.xlsx"
+  ],
+  "public_info": "data/processed/elife-95595-supp1-v1.xlsx",
+  "comparison_file": "data/processed/CellPaintingAUC_23_Compounds.xlsx",
+  "ppi_default_weight": 0.01,
+  "default_indication": "cancer",
+  "analysis": {
+    "abs_log2fc_cutoff": 0,
+    "fdr_cutoff": 0.05,
+    "max_candidates": 500,
+    "consensus": "normalized_mean"
+  },
+  "random_disease_samples": 50,
+  "random_disease_seed": 42
+}
